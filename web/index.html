@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dapur95</title>
+  <!-- Google Fonts: Poppins + Tulis Tangan (Seperti di Gambar Anda) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* RESET & FULL SCREEN */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: auto !important;
+      position: static !important;
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    /* Flutter Container */
+    #flutter_target {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Flutter akan inject di sini -->
+  <div id="flutter_target"></div>
+
+  <!-- Flutter Web Bootstrap -->
+  <script src="flutter.js" defer></script>
+  <script>
+    window.addEventListener('load', function () {
+      // Pastikan Flutter engine jalan
+      if (typeof _flutter !== 'undefined') {
+        _flutter.loader.loadEntrypoint({
+          serviceWorker: {
+            serviceWorkerVersion: 1,
+          },
+          onEntrypointLoaded: async (engine) => {
+            await engine.run();
+          }
+        }).catch(e => console.error(e));
+      }
+    });
+  </script>
+</body>
+</html>
